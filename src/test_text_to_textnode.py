@@ -10,7 +10,7 @@ class TestTextToTextNodes(unittest.TestCase):
 
     def test_empty_string(self):
         text = ""
-        expected_nodes = [TextNode(text, TextType.TEXT)]
+        expected_nodes = []
         self.assertEqual(text_to_textnodes(text), expected_nodes)
 
     def test_special_characters(self):

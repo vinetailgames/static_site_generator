@@ -1,7 +1,8 @@
 from textnode import TextNode, TextType
+from copy_directory import copy_directory
 
 def main():
-    example_textnode = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
-    print(example_textnode)
+    # copy the contents of the static directory to the output directory
+    copy_directory("static", "public")
 
 main()
