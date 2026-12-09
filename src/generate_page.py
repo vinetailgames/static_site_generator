@@ -27,3 +27,15 @@ def generate_page(from_path, template_path, dest_path):
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
     with open(dest_path, 'w') as output_file:
         output_file.write(full_html)
+
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+    for item in os.listdir(dir_path_content):
+        item_path = os.path.join(dir_path_content, item)
+        if os.path.isdir(item_path):
+            # If it's a directory, recurse into it
+            generate_pages_recursive(item_path, template_path, os.path.join(dest_dir_path, item))
+        elif item.endswith('.md'):
+            # If it's a markdown file, generate the corresponding HTML page
+            dest_file_name = os.path.splitext(item)[0] + '.html'
+            dest_file_path = os.path.join(dest_dir_path, dest_file_name)
+            generate_page(item_path, template_path, dest_file_path)

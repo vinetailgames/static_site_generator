@@ -44,9 +44,12 @@ def markdown_to_html_node(markdown):
             code_children = [text_node_to_html_node(TextNode(code_text, TextType.CODE))]
             html_node = ParentNode(tag="pre", children=code_children)
         elif block_type == BlockType.QUOTE:
-            one_line = block.replace("\n", " ")
-            one_line = one_line[2:]  # Remove the "> " from the beginning of the line
-            text_children = text_to_children(one_line)
+            lines = block.split("\n")
+            new_lines = []
+            for line in lines:
+                new_lines.append(line.lstrip("> ").rstrip())
+            quote_text = "\n".join(new_lines)
+            text_children = text_to_children(quote_text)
             html_node = ParentNode(tag="blockquote", children=text_children)
         elif block_type == BlockType.UNORDERED_LIST:
             list_items = block.split("\n")
