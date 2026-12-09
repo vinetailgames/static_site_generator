@@ -12,3 +12,10 @@ def test_extract_markdown_links(self):
         "This is text with a [link](https://www.example.com)"
     )
     self.assertEqual([("link", "https://www.example.com")], matches)
+
+def test_extract_title(self):
+    title = extract_title("# Hello")
+    self.assertEqual("Hello", title)
+
+    with self.assertRaises(ValueError):
+        extract_title("No title here")
