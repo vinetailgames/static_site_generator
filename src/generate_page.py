@@ -21,7 +21,12 @@ def generate_page(from_path, template_path, dest_path, basepath="/"):
     title = extract_title(markdown_content)
 
     # Replace placeholders in the template
-    full_html = template_content.replace("{{ Title }}", title).replace("{{ Content }}", html_content).replace("{{ BasePath }}", basepath)
+    # No {{ Basepath }} placeholder in the template, so we don't need to replace it here
+    full_html = template_content.replace("{{ Title }}", title).replace("{{ Content }}", html_content)
+
+    # After full_html is built, add two replacements. One handling href"/ and the other handles src="/
+    full_html = full_html.replace('href="/', f'href="{basepath}')
+    full_html = full_html.replace('src="/', f'src="{basepath}')
 
     # Write the new HTML page to dest_path
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
